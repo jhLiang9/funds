@@ -113,6 +113,9 @@ export default {
           this.loading = false;
           this.qrlink = res.data.qrcode;
           this.changelog = res.data;
+          // htmlTip 来自远程 JSON，原直接 v-html 渲染存在 XSS 风险（远程源被篡改即可注入到扩展页面）。
+          // 改用打包内置（可信）changeLog.json 的 htmlTip；版本列表等其余字段仍取远程。
+          this.changelog.htmlTip = json.htmlTip;
           this.setQrcode();
         })
         .catch((error) => {
