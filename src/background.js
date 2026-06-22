@@ -224,7 +224,7 @@ var setBadge = (fundcode, Realtime, type) => {
             let slt = fundListM.filter(
               (item) => item.code == val.FCODE
             );
-            let num = slt[0].num ? slt[0].num : 0;
+            let num = slt[0] && slt[0].num ? slt[0].num : 0;
             let NAV = isNaN(val.NAV) ? null : val.NAV;
             allAmount += NAV * num;
             var sum = 0;
@@ -414,7 +414,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       let slt = fundListM.filter(
         (item) => item.code == val.FCODE
       );
-      let num = slt[0].num ? slt[0].num : 0;
+      let num = slt[0] && slt[0].num ? slt[0].num : 0;
       let NAV = isNaN(val.NAV) ? null : val.NAV;
       allAmount += NAV * num;
       var sum = 0;

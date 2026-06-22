@@ -349,8 +349,8 @@ export default {
             };
 
             let slt = this.fundListM.filter((item) => item.code == data.code);
-            data.num = slt[0].num;
-            data.cost = slt[0].cost;
+            data.num = slt[0] ? slt[0].num : 0;
+            data.cost = slt[0] ? slt[0].cost : 0;
 
             dataList.push(data);
           });
